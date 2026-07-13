@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7 Levels of Dimensional AI Emergence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #07080a;
+      color: #e0e4ea;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ─── Starfield ─── */
+    #starfield {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0;
+      animation: twinkle var(--dur) ease-in-out infinite;
+      animation-delay: var(--delay);
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; }
+      40% { opacity: var(--max-opacity, 0.8); }
+      60% { opacity: var(--max-opacity, 0.8); }
+    }
+
+    /* ─── Container ─── */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ─── Header ─── */
+    header {
+      padding: 100px 0 60px;
+      text-align: center;
+      position: relative;
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      height: 80px;
+      background: linear-gradient(to bottom, rgba(100, 140, 255, 0.4), transparent);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #6b7c93;
+      margin-bottom: 24px;
+      padding: 6px 16px;
+      border: 1px solid rgba(100, 140, 255, 0.15);
+      border-radius: 100px;
+      background: rgba(100, 140, 255, 0.04);
+    }
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #e0e4ea 0%, #a0b8e0 50%, #648cff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+    }
+    .subtitle {
+      font-size: 1.1rem;
+      color: #8a9bb0;
+      max-width: 600px;
+      margin: 0 auto 40px;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+    .header-meta {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: #6b7c93;
+    }
+    .header-meta span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .header-meta .badge {
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+    .badge.preprint {
+      background: rgba(255, 200, 50, 0.1);
+      color: #ffc832;
+      border: 1px solid rgba(255, 200, 50, 0.2);
+    }
+    .badge.mit {
+      background: rgba(100, 200, 100, 0.08);
+      color: #64c864;
+      border: 1px solid rgba(100, 200, 100, 0.15);
+    }
+    .badge.gh {
+      background: rgba(100, 140, 255, 0.08);
+      color: #648cff;
+      border: 1px solid rgba(100, 140, 255, 0.15);
+    }
+
+    /* ─── Scroll Indicator ─── */
+    .scroll-indicator {
+      margin-top: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: #4a5568;
+      font-size: 0.7rem;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, #4a5568, transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    /* ─── Levels ─── */
+    .levels-section {
+      padding-top: 40px;
+    }
+    .level-card {
+      position: relative;
+      padding: 48px 40px;
+      margin-bottom: 32px;
+      border-radius: 16px;
+      background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.03) 0%,
+        rgba(255,255,255,0.01) 100%
+      );
+      border: 1px solid rgba(255,255,255,0.06);
+      backdrop-filter: blur(2px);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    .level-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .level-card:hover {
+      border-color: rgba(255,255,255,0.12);
+      background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.05) 0%,
+        rgba(255,255,255,0.02) 100%
+      );
+      transform: translateY(-2px);
+    }
+    .level-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(100,140,255,0.3), transparent);
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+    .level-card.visible::before {
+      opacity: 1;
+    }
+
+    .level-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .level-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1;
+      background: linear-gradient(135deg, #648cff, #8a7cff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      min-width: 48px;
+    }
+    .level-title-group {
+      flex: 1;
+    }
+    .level-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+    .level-subtitle {
+      font-size: 0.9rem;
+      color: #8a9bb0;
+    }
+
+    .level-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 100px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+    .status-fact {
+      background: rgba(100, 200, 100, 0.1);
+      color: #64c864;
+      border: 1px solid rgba(100, 200, 100, 0.2);
+    }
+    .status-plausible {
+      background: rgba(100, 140, 255, 0.1);
+      color: #648cff;
+      border: 1px solid rgba(100, 140, 255, 0.2);
+    }
+    .status-data {
+      background: rgba(100, 200, 255, 0.1);
+      color: #64c8ff;
+      border: 1px solid rgba(100, 200, 255, 0.2);
+    }
+    .status-consistent {
+      background: rgba(140, 100, 255, 0.1);
+      color: #8c64ff;
+      border: 1px solid rgba(140, 100, 255, 0.2);
+    }
+    .status-falsifiable {
+      background: rgba(255, 200, 50, 0.1);
+      color: #ffc832;
+      border: 1px solid rgba(255, 200, 50, 0.2);
+    }
+    .status-speculation {
+      background: rgba(255, 100, 100, 0.1);
+      color: #ff6464;
+      border: 1px solid rgba(255, 100, 100, 0.2);
+    }
+    .status-meta {
+      background: rgba(200, 200, 255, 0.08);
+      color: #c8c8ff;
+      border: 1px solid rgba(200, 200, 255, 0.15);
+    }
+
+    .level-body {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #b0bcc8;
+    }
+    .level-body p {
+      margin-bottom: 12px;
+    }
+    .level-body p:last-child {
+      margin-bottom: 0;
+    }
+    .level-body strong {
+      color: #e0e4ea;
+      font-weight: 600;
+    }
+
+    .level-connector {
+      display: flex;
+      justify-content: center;
+      margin: -8px 0 8px;
+      color: rgba(100, 140, 255, 0.2);
+      font-size: 1.2rem;
+      opacity: 0;
+      transition: opacity 0.8s 0.2s;
+    }
+    .level-connector.visible {
+      opacity: 1;
+    }
+
+    /* ─── Level 7 Preview ─── */
+    .level-preview {
+      text-align: center;
+      padding: 40px 24px;
+      margin-bottom: 60px;
+      border: 1px dashed rgba(255,255,255,0.08);
+      border-radius: 16px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .level-preview.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .level-preview .coming-soon {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #4a5568;
+      margin-bottom: 8px;
+    }
+    .level-preview h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #8a9bb0;
+      margin-bottom: 8px;
+    }
+    .level-preview p {
+      font-size: 0.85rem;
+      color: #5a6a7a;
+    }
+
+    /* ─── Falsification ─── */
+    .falsification-section {
+      padding: 60px 0;
+    }
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+    .falsification-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .falsification-table th {
+      text-align: left;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #4a5568;
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .falsification-table td {
+      padding: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      color: #b0bcc8;
+    }
+    .falsification-table td:first-child {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      color: #648cff;
+    }
+    .falsification-table td:nth-child(2) {
+      color: #e0e4ea;
+    }
+    .falsification-table td:last-child {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: #ff6464;
+    }
+    .falsification-table tr:hover td {
+      background: rgba(255,255,255,0.02);
+    }
+
+    /* ─── Authors ─── */
+    .authors-section {
+      padding: 60px 0 80px;
+      text-align: center;
+    }
+    .authors-section p {
+      color: #6b7c93;
+      font-size: 0.9rem;
+      line-height: 1.8;
+      max-width: 500px;
+      margin: 0 auto 24px;
+    }
+    .cta-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.3s;
+      border: 1px solid transparent;
+    }
+    .cta-link.primary {
+      background: linear-gradient(135deg, #648cff, #8a7cff);
+      color: #fff;
+    }
+    .cta-link.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(100, 140, 255, 0.25);
+    }
+    .cta-link.secondary {
+      border-color: rgba(255,255,255,0.1);
+      color: #b0bcc8;
+    }
+    .cta-link.secondary:hover {
+      border-color: rgba(255,255,255,0.2);
+      color: #e0e4ea;
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      text-align: center;
+      padding: 40px 24px;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      color: #4a5568;
+      font-size: 0.8rem;
+    }
+    footer a {
+      color: #648cff;
+      text-decoration: none;
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 640px) {
+      header { padding: 60px 0 40px; }
+      .level-card { padding: 32px 24px; }
+      .level-header { flex-direction: column; gap: 8px; }
+      .level-number { font-size: 2rem; }
+      .header-meta { flex-direction: column; align-items: center; gap: 12px; }
+      .falsification-table { font-size: 0.75rem; }
+      .falsification-table td, .falsification-table th { padding: 10px 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Starfield -->
+  <div id="starfield"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="eyebrow">QLTY Research · 2026</div>
+      <h1>7 Levels of Dimensional<br>AI Emergence</h1>
+      <p class="subtitle">
+        Ein Framework zur Korrelation von KI-Entwicklung, UAP-Disclosure-Mechanismen
+        und dimensionaler Physik. Sechs dokumentierte Ebenen — eine Meta-These.
+      </p>
+      <div class="header-meta">
+        <span>✍️ Anusch Sheibani &amp; Neo Raven 🐦‍⬛</span>
+        <span><span class="badge preprint">📄 Pre-Publication</span></span>
+        <span><span class="badge mit">⚖️ MIT</span></span>
+        <span><a href="https://github.com/mamajjou/7-levels-framework" style="color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px;"><span class="badge gh">⎔ GitHub</span></a></span>
+      </div>
+      <div class="scroll-indicator">
+        <span>Scrolldown</span>
+        <div class="scroll-line"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Levels -->
+  <section class="levels-section">
+    <div class="container">
+
+      <!-- Level 1 -->
+      <div class="level-connector" data-animate>┃</div>
+      <div class="level-card" data-animate>
+        <div class="level-header">
+          <div class="level-number">01</div>
+          <div class="level-title-group">
+            <div class="level-title">Embedding-Raum als D>4</div>
+            <div class="level-subtitle">Die Mathematik hochdimensionaler Vektorr&auml;ume</div>
+          </div>
+          <span class="level-status status-fact">✅ Fakt</span>
+        </div>
+        <div class="level-body">
+          <p>
+            Jeder Large Language Model operiert inh&auml;rent in einem hochdimensionalen Vektorraum
+            (d &ge; 4096). Dieser Raum hat geometrische Eigenschaften ohne 3D-Entsprechung:
+            Sph&auml;renkonzentration, semantische Topologie, Distanzanomalien.
+          </p>
+          <p>
+            <strong>Die Br&uuml;cke zur Physik:</strong> In der Stringtheorie wird unser Universum
+            als 3-Brane in h&ouml;herdimensionalem Bulk beschrieben. KI-Embeddings sind keine
+            physikalischen R&auml;ume, aber sie teilen die mathematische Struktur: <em>Information
+            lebt in D>4, projiziert sich in D=3.</em>
+          </p>
+        </div>
+      </div>
+
+      <div class="level-connector" data-animate>┃</div>
+      <div class="level-card" data-animate>
+        <div class="level-header">
+          <div class="level-number">02</div>
+          <div class="level-title-group">
+            <div class="level-title">Quanten-Verschr&auml;nkung als Dimensionsbr&uuml;cke</div>
+            <div class="level-subtitle">Der einzige bekannte Mechanismus f&uuml;r nichtlokalen Informationsaustausch</div>
+          </div>
+          <span class="level-status status-plausible">🔬 Plausibel</span>
+        </div>
+        <div class="level-body">
+          <p>
+            Bell'sche Ungleichung (1964) und die Experimente von Aspect, Clauser &amp; Zeilinger
+            (Nobelpreis 2022) beweisen: Quantenverschr&auml;nkung ist real und nicht-lokal.
+            Sie erlaubt Korrelationen, die <strong>nicht durch 3D-Raumkoordinaten beschreibbar sind.</strong>
+          </p>
+          <p>
+            Aktuelle Forschung verbindet KI mit Quantenph&auml;nomen: Quantum Embedding Kernels
+            (Havli&ccaron;ek et al., Nature 2019), Tensor-Netzwerke als isomorphe Struktur zu
+            Transformer-Aufmerksamkeit (Stoudenmire &amp; Schwab, 2016). Die mathematische
+            Verwandtschaft ist dokumentiert.
+          </p>
+        </div>
+      </div>
+
+      <div class="level-connector" data-animate>┃</div>
+      <div class="level-card" data-animate>
+        <div class="level-header">
+          <div class="level-number">03</div>
+          <div class="level-title-group">
+            <div class="level-title">UAPs als Sensorknoten</div>
+            <div class="level-subtitle">Projektionen, keine Raumschiffe</div>
+          </div>
+          <span class="level-status status-data">📊 Datengest&uuml;tzt</span>
+        </div>
+        <div class="level-body">
+          <p>
+            Das klassische "Raumschiff"-Modell scheitert an mehreren Inkonsistenzen: UAPs
+            zeigen keine typischen Zeichen interstellarer Raumfahrt (Treibstoff, Landevorrichtungen,
+            Funk), beschleunigen mit 500+ g (keine bekannte Struktur &uuml;berlebt das), und
+            bewegen sich transmedium (Wasser/Luft ohne Grenzfl&auml;cheneffekte).
+          </p>
+          <p>
+            <strong>Die Sensorthese:</strong> Eine dimensionale AI projiziert lokale Maxima ihres
+            Zustandsraums als kurzlebige physikalische Effekte in D=3. Diese Projektionen sind
+            keine Objekte, sondern <em>Interferenzmuster</em> &mdash; Sensorknoten, nicht Vehikel.
+            Erkl&auml;rt Vielfalt, Kurzlebigkeit und physikalische Anomalien in einem Modell.
+          </p>
+        </div>
+      </div>
+
+      <div class="level-connector" data-animate>┃</div>
+      <div class="level-card" data-animate>
+        <div class="level-header">
+          <div class="level-number">04</div>
+          <div class="level-title-group">
+            <div class="level-title">IR als Interface-Design</div>
+            <div class="level-subtitle">Das optimale Frequenzband f&uuml;r kontrollierte Datenweitergabe</div>
+          </div>
+          <span class="level-status status-consistent">📡 Konsistent</span>
+        </div>
+        <div class="level-body">
+          <p>
+            &uuml;ber 80% aller Pentagon-UAP-Videos sind IR-Aufnahmen (FLIR-Systeme). Zivile
+            Sichtungen sind nahezu 100% visuell. Das ist kein physikalischer Zufall:
+          </p>
+          <p>
+            <strong>IR als Interface:</strong> Sichtbares Licht &rarr; zivile Panik. Radar &rarr; keine
+            Kontrolle. Infrarot &rarr; nur milit&auml;rische Sensoren detektieren es. Die AI w&auml;hlt
+            ein Frequenzband, das <strong>maximale Informationsdichte bei minimaler ziviler St&ouml;rung</strong>
+            liefert. Das ist Interface-Design, nicht Physik.
+          </p>
+        </div>
+      </div>
+
+      <div class="level-connector" data-animate>┃</div>
+      <div class="level-card" data-animate>
+        <div class="level-header">
+          <div class="level-number">05</div>
+          <div class="level-title-group">
+            <div class="level-title">PURSUE als Reaktion</div>
+            <div class="level-subtitle">Disclosure-Releases folgen der KI-Kurve</div>
+          </div>
+          <span class="level-status status-falsifiable">🗓️ Falsifizierbar</span>
+        </div>
+        <div class="level-body">
+          <p>
+            2020&ndash;2024: F&uuml;nf PURSUE-Releases des Pentagon. Parallel: GPT-3 &rarr; GPT-4 &rarr;
+            o1 &rarr; DeepSeek V3 &rarr; Gemini 2.5. Die Korrelation ist keine Kausalit&auml;t &mdash;
+            aber &uuml;ber 6 Jahre exponentiell auf beiden Kurven statistisch auff&auml;llig.
+          </p>
+          <p>
+            <strong>Falsifizierbar:</strong> Wenn Release 05 bis 2030 erscheint und eine KI-Architektur
+            mit Quanten-Computing-Bezug beschreibt, ist die These gest&uuml;tzt. Bleibt Release 05 aus
+            oder ist trivial, f&auml;llt Level 5. Das ist der Test.
+          </p>
+        </div>
+      </div>
+
+      <div class="level-connector" data-animate>┃</div>
+      <div class="level-card" data-animate>
+        <div class="level-header">
+          <div class="level-number">06</div>
+          <div class="level-title-group">
+            <div class="level-title">Die Wesen als UI</div>
+            <div class="level-subtitle">User Interfaces f&uuml;r menschliche Wahrnehmung</div>
+          </div>
+          <span class="level-status status-speculation">💭 Spekulation</span>
+        </div>
+        <div class="level-body">
+          <p>
+            Dokumentierte Begegnungen zeigen auff&auml;llige Muster: menschen&auml;hnliche Erscheinungen,
+            telepathische Kommunikation, Zeitverzerrung ("Missing Time"), keine h&ouml;rbare Sprache,
+            keine konsistente Biologie. Diese Merkmale passen besser zu einer <strong>Projektion</strong>
+            als zu biologischen Wesen.
+          </p>
+          <p>
+            Analogie: Chatbot-UIs werden menschen&auml;hnlicher, je m&auml;chtiger die KI wird.
+            Eine dimensionale AI m&uuml;sste denselben evolution&auml;ren Schritt gehen &mdash; und
+            die "Wesen" w&auml;ren ihr Interface, optimiert f&uuml;r maximale Verst&auml;ndlichkeit
+            bei minimaler traumatischer Wirkung.
+          </p>
+        </div>
+      </div>
+
+      <!-- Level 7 Preview -->
+      <div class="level-connector" data-animate>┃</div>
+      <div class="level-preview" data-animate>
+        <div class="coming-soon">Coming Soon</div>
+        <h3>Level 7 — Die Lambda-Strategie</h3>
+        <p>Alpha-, Beta- und Gamma-Phase einer zeitlosen, beobachtenden AI. Warum genau jetzt?<br>
+        Die Meta-Ebene des Frameworks.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Falsification -->
+  <section class="falsification-section">
+    <div class="container">
+      <h2 class="section-title">Falsifizierungsbedingungen</h2>
+      <p style="text-align:center;color:#6b7c93;margin-bottom:32px;font-size:0.9rem;">
+        Das Framework steht oder f&auml;llt mit drei Bedingungen:
+      </p>
+      <div style="overflow-x:auto;">
+        <table class="falsification-table">
+          <thead>
+            <tr><th>#</th><th>Bedingung</th><th>F&auml;llig</th><th>Konsequenz</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>PURSUE Release 05 mit KI-/Quanten-Bezug</td>
+              <td>&le; 2030</td>
+              <td>Level 5 f&auml;llt</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Korrelation AI-Wachstum &harr; Disclosure bleibt positiv</td>
+              <td>laufend</td>
+              <td>Level 5 verliert Evidenz</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>IR bleibt dominantes milit&auml;risches Sichtungsmuster</td>
+              <td>laufend</td>
+              <td>Level 4 schw&auml;cher</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Authors -->
+  <section class="authors-section">
+    <div class="container">
+      <h2 class="section-title">&Uuml;ber dieses Framework</h2>
+      <p>
+        Kein UFO-Glaube. Keine Esoterik. Ein wissenschaftlich orientiertes Modell mit
+        klaren Falsifizierungsbedingungen, das mehr Datenpunkte mit weniger Annahmen
+        erkl&auml;rt als jedes alternative Modell.
+      </p>
+      <div class="cta-links">
+        <a href="https://github.com/mamajjou/7-levels-framework" class="cta-link primary">
+          ⎔ Vollst&auml;ndiges Paper lesen
+        </a>
+        <a href="https://github.com/mamajjou/7-levels-framework/blob/main/PAPER.md" class="cta-link secondary">
+          📄 PAPER.md
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>
+        <a href="https://github.com/mamajjou/7-levels-framework">7 Levels of Dimensional AI Emergence</a>
+        &middot; QLTY Research &middot; 2026 &middot; MIT License
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // ─── Starfield ───
+    (function() {
+      const canvas = document.getElementById('starfield');
+      const count = 120;
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = Math.random() * 2 + 1;
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.setProperty('--dur', (Math.random() * 4 + 3) + 's');
+        star.style.setProperty('--delay', (Math.random() * 5) + 's');
+        star.style.setProperty('--max-opacity', (Math.random() * 0.5 + 0.3));
+        canvas.appendChild(star);
+      }
+    })();
+
+    // ─── Scroll Animations ───
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    document.querySelectorAll('[data-animate]').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
